@@ -16,6 +16,7 @@ Quit with Ctrl+C (or q in the preview window).
 """
 import argparse
 import shutil
+import signal
 import subprocess
 import sys
 import time
@@ -63,6 +64,11 @@ ACTIONS = {
 }
 
 
+def _stop(signum, frame):
+    # Lets the launcher stop us cleanly (camera released) via SIGTERM
+    raise KeyboardInterrupt
+
+
 def notify(msg):
     print(f"[gesture] {msg}")
     try:
@@ -100,6 +106,7 @@ def parse_args():
 
 def main():
     args = parse_args()
+    signal.signal(signal.SIGTERM, _stop)
 
     if not shutil.which("ydotool"):
         sys.exit("ydotool not found. Run: sudo dnf install ydotool")

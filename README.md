@@ -89,6 +89,16 @@ Options:
 - `--preview` shows the camera feed (useful for tuning, but the window can take focus)
 - `--camera N` picks a different camera (list them with `v4l2-ctl --list-devices`)
 
+## Launcher (start/stop without a terminal)
+
+```bash
+bash install-launcher.sh
+```
+
+This adds a "Gesture Desktop" entry to the app grid. Launching it starts the script in the background and shows a notification. Launching it again stops it. You can also bind `gesture-toggle.sh` to a custom keyboard shortcut (Settings > Keyboard > Custom Shortcuts).
+
+Logs go to `~/.cache/gesture-desktop.log`. Extra arguments pass through, e.g. `./gesture-toggle.sh --debug`.
+
 ## Troubleshooting
 
 - **"failed to connect socket"**: the ydotool service override above isn't applied, or `YDOTOOL_SOCKET` isn't set in this shell.
